@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RedEyeNode - Futuristic On-Chain Analytics</title>
+    
+    <!-- TailwindCSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter and Chakra Petch for a futuristic feel -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@700&family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Animate On Scroll (AOS) Library for smooth animations -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        /* Custom styles for the futuristic theme */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0a0a1a; /* Dark blue-ish background */
+            color: #e0e0e0;
+        }
+
+        h1, h2, h3, .font-chakra {
+            font-family: 'Chakra Petch', sans-serif;
+        }
+
+        /* Animated gradient background */
+        .gradient-bg {
+            background: linear-gradient(-45deg, #0a0a1a, #1a0a1a, #0a1a1a, #1a1a0a);
+            background-size: 400% 400%;
+            animation: gradientShift 20s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Glowing button effect */
+        .glow-btn {
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+            transition: color 0.4s ease-in-out;
+        }
+
+        .glow-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 300%;
+            height: 300%;
+            background: conic-gradient(
+                from 180deg at 50% 50%,
+                #ff0055 0%,
+                #007cf0 50%,
+                #ff0055 100%
+            );
+            transform: translate(-50%, -50%) rotate(0deg);
+            transition: transform 0.8s ease-in-out;
+            z-index: -1;
+            animation: spin 6s linear infinite;
+        }
+        
+        .glow-btn:hover::before {
+             transform: translate(-50%, -50%) scale(1.2);
+        }
+
+        @keyframes spin {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        /* Glassmorphism effect for cards */
+        .glass-card {
+            background: rgba(16, 16, 34, 0.5);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Neon text effect */
+        .text-neon-red {
+            text-shadow: 0 0 5px #ff0055, 0 0 10px #ff0055;
+        }
+        .text-neon-blue {
+            text-shadow: 0 0 5px #007cf0, 0 0 10px #007cf0;
+        }
+
+        /* Custom SVG Chart stroke */
+        .chart-line {
+            stroke: url(#line-gradient);
+            filter: drop-shadow(0 0 5px #007cf0);
+        }
+        .chart-fill {
+            fill: url(#fill-gradient);
+        }
+
+    </style>
+</head>
+<body class="gradient-bg">
+
+    <!-- Header -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-black/30 backdrop-blur-md">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold font-chakra tracking-widest bg-clip-text text-transparent bg-gradient-to-r from-red-500 via-purple-500 to-blue-500">
+                RedEyeNode
+            </h1>
+            <a href="#" class="glow-btn font-bold py-2 px-6 rounded-lg text-white text-sm">
+                Launch App
+            </a>
+        </div>
+    </header>
+
+    <main class="pt-20">
+
+        <!-- Hero Section -->
+        <section class="relative min-h-screen flex items-center justify-center overflow-hidden">
+            <!-- Background glow elements -->
+            <div class="absolute top-1/4 left-0 w-96 h-96 bg-red-600 rounded-full mix-blend-screen filter blur-3xl opacity-20 animate-pulse"></div>
+            <div class="absolute bottom-1/4 right-0 w-96 h-96 bg-blue-600 rounded-full mix-blend-screen filter blur-3xl opacity-20 animate-pulse animation-delay-4000"></div>
+
+            <div class="container mx-auto px-6 text-center z-10">
+                <h2 class="text-5xl md:text-7xl lg:text-8xl font-black font-chakra uppercase tracking-tighter" data-aos="fade-down">
+                    <span class="bg-clip-text text-transparent bg-gradient-to-r from-red-500 to-purple-500">Analyze</span> the
+                    <span class="bg-clip-text text-transparent bg-gradient-to-r from-purple-500 to-blue-500">Digital Frontier</span>
+                </h2>
+                <p class="mt-6 text-lg md:text-xl text-gray-300 max-w-3xl mx-auto" data-aos="fade-up" data-aos-delay="200">
+                    Real-time on-chain intelligence. Uncover alpha, track smart money, and visualize complex data like never before.
+                </p>
+                <div class="mt-10 max-w-xl mx-auto" data-aos="fade-up" data-aos-delay="400">
+                    <form class="flex flex-col sm:flex-row gap-2" onsubmit="event.preventDefault();">
+                        <input type="text" placeholder="Enter ENS or Wallet Address..." class="w-full px-5 py-3 rounded-lg bg-gray-900/70 border border-gray-700 focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all placeholder-gray-500">
+                        <button type="submit" class="font-bold py-3 px-8 rounded-lg bg-gradient-to-r from-red-600 to-red-800 hover:from-red-500 hover:to-red-700 text-white transition-all shadow-lg shadow-red-900/50 hover:shadow-xl hover:shadow-red-800/50 transform hover:scale-105">
+                            Analyze
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Stats Section -->
+        <section class="py-20" id="stats">
+            <div class="container mx-auto px-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Stat Card 1 -->
+                    <div class="glass-card p-6 rounded-xl text-center" data-aos="fade-up">
+                        <p class="text-sm text-gray-400">Transactions Analyzed</p>
+                        <p class="text-4xl font-bold mt-2 font-chakra">1.2B+</p>
+                    </div>
+                    <!-- Stat Card 2 -->
+                    <div class="glass-card p-6 rounded-xl text-center" data-aos="fade-up" data-aos-delay="100">
+                        <p class="text-sm text-gray-400">Tracked Wallets</p>
+                        <p class="text-4xl font-bold mt-2 font-chakra">3.5M+</p>
+                    </div>
+                    <!-- Stat Card 3 -->
+                    <div class="glass-card p-6 rounded-xl text-center" data-aos="fade-up" data-aos-delay="200">
+                        <p class="text-sm text-gray-400">Data Points / Day</p>
+                        <p class="text-4xl font-bold mt-2 font-chakra">500M+</p>
+                    </div>
+                    <!-- Stat Card 4 -->
+                    <div class="glass-card p-6 rounded-xl text-center" data-aos="fade-up" data-aos-delay="300">
+                        <p class="text-sm text-gray-400">Network Latency</p>
+                        <p class="text-4xl font-bold mt-2 font-chakra text-green-400">&lt;50ms</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chart Section -->
+        <section class="py-20" id="chart">
+            <div class="container mx-auto px-6 text-center">
+                <h2 class="text-4xl md:text-5xl font-bold font-chakra" data-aos="fade-up">Visualize Market Flow</h2>
+                <p class="mt-4 text-gray-400 max-w-2xl mx-auto" data-aos="fade-up" data-aos-delay="100">
+                    Our proprietary visualization engine maps out token flows and smart money movements in an intuitive interface.
+                </p>
+                <div class="mt-12" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="glass-card rounded-xl p-4 md:p-8">
+                         <!-- Dummy SVG Line Chart -->
+                        <svg viewBox="0 0 100 30" class="w-full h-auto" preserveAspectRatio="none">
+                            <defs>
+                                <linearGradient id="line-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" style="stop-color:#ff0055;" />
+                                    <stop offset="100%" style="stop-color:#007cf0;" />
+                                </linearGradient>
+                                <linearGradient id="fill-gradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#007cf0; stop-opacity:0.3" />
+                                    <stop offset="100%" style="stop-color:#0a0a1a; stop-opacity:0" />
+                                </linearGradient>
+                            </defs>
+                            <path class="chart-fill" d="M 0,25 C 10,10 20,15 30,22 S 50,28 60,20 S 80,5 90,12 L 100,10 L 100,30 L 0,30 Z" />
+                            <path class="chart-line" d="M 0,25 C 10,10 20,15 30,22 S 50,28 60,20 S 80,5 90,12 L 100,10" fill="none" stroke-width="0.5" />
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Feature Highlights -->
+        <section class="py-20" id="features">
+            <div class="container mx-auto px-6">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-12 text-center">
+                    <!-- Feature 1 -->
+                    <div data-aos="fade-up">
+                        <div class="flex justify-center mb-4">
+                            <div class="p-4 rounded-full bg-gradient-to-br from-red-500/20 to-blue-500/20">
+                                <i data-lucide="shield-check" class="w-10 h-10 text-neon-red"></i>
+                            </div>
+                        </div>
+                        <h3 class="text-2xl font-bold font-chakra">Real-time Security</h3>
+                        <p class="mt-2 text-gray-400">Instantly flag suspicious transactions and potential rug pulls with our AI-powered threat detection.</p>
+                    </div>
+                    <!-- Feature 2 -->
+                    <div data-aos="fade-up" data-aos-delay="150">
+                        <div class="flex justify-center mb-4">
+                             <div class="p-4 rounded-full bg-gradient-to-br from-red-500/20 to-blue-500/20">
+                                <i data-lucide="zap" class="w-10 h-10 text-neon-blue"></i>
+                            </div>
+                        </div>
+                        <h3 class="text-2xl font-bold font-chakra">Blazing Fast API</h3>
+                        <p class="mt-2 text-gray-400">Integrate our indexed and aggregated data into your own applications with a simple and powerful API.</p>
+                    </div>
+                    <!-- Feature 3 -->
+                    <div data-aos="fade-up" data-aos-delay="300">
+                        <div class="flex justify-center mb-4">
+                             <div class="p-4 rounded-full bg-gradient-to-br from-red-500/20 to-blue-500/20">
+                                <i data-lucide="mouse-pointer-click" class="w-10 h-10 text-purple-400"></i>
+                            </div>
+                        </div>
+                        <h3 class="text-2xl font-bold font-chakra">Intuitive UI/UX</h3>
+                        <p class="mt-2 text-gray-400">No more spreadsheets. A clean, powerful, and fully customizable dashboard for all your needs.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="py-20">
+            <div class="container mx-auto px-6">
+                <div class="relative glass-card rounded-xl p-10 md:p-16 text-center overflow-hidden">
+                     <!-- Background glow elements for CTA -->
+                    <div class="absolute -top-20 -left-20 w-64 h-64 bg-red-600 rounded-full mix-blend-screen filter blur-3xl opacity-30"></div>
+                    <div class="absolute -bottom-20 -right-20 w-64 h-64 bg-blue-600 rounded-full mix-blend-screen filter blur-3xl opacity-30"></div>
+                    <div class="relative z-10">
+                        <h2 class="text-4xl md:text-5xl font-bold font-chakra" data-aos="fade-up">Get Your Edge. Now.</h2>
+                        <p class="mt-4 text-gray-300 max-w-xl mx-auto" data-aos="fade-up" data-aos-delay="100">Join thousands of traders, developers, and funds who trust RedEyeNode for critical on-chain data.</p>
+                        <div class="mt-8" data-aos="fade-up" data-aos-delay="200">
+                            <a href="#" class="glow-btn inline-block text-lg font-bold py-4 px-10 rounded-lg text-white">
+                                Start Free Trial
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-gray-800/50 mt-20">
+        <div class="container mx-auto px-6 py-8 text-center text-gray-500">
+            <p>&copy; 2024 RedEyeNode. All Rights Reserved.</p>
+            <div class="flex justify-center gap-6 mt-4">
+                <a href="#" class="hover:text-white transition-colors">Twitter</a>
+                <a href="#" class="hover:text-white transition-colors">Discord</a>
+                <a href="#" class="hover:text-white transition-colors">Telegram</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lucide Icons Script -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+
+    <!-- Animate On Scroll (AOS) Script -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 800, // animation duration
+            once: true, // whether animation should happen only once - while scrolling down
+        });
+    </script>
+</body>
+</html>
